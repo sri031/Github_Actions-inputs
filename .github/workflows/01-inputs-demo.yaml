@@ -16,7 +16,7 @@ on:
                 type: boolean
                 default: true
 env:
-    Application_name: srikumar
+    Application_name: ghinput-demo
     docker_username: sri032
 
 jobs: 
