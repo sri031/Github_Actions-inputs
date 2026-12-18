@@ -1,0 +1,27 @@
+name: workflow-call 
+on:
+     workflow_call:
+      inputs:
+        application_name:
+            required: true
+            type: string 
+        Run-security-scan:
+            required: true
+            type: boolean
+        replicas:
+            required: true
+            type: number
+jobs:
+    To-demo-workflow-recall:
+        runs-on: ubuntu
+        steps:
+            - name: to display input values
+              run: |
+                echo "Application Name: ${{inputs.application_name}}" 
+                echo "Required to Run Security Scan ${{inputs.Run-security-scan}}"   
+                echo "Display number of replicas ${{inputs.replicas}}"  
+            - name: Deploying application
+              run:
+                echo "Deploying the application to productions"                      
+         
+

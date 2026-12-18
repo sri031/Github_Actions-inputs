@@ -1,0 +1,27 @@
+name: To deploy our application using reusable workflow call 
+on: 
+    - push 
+    - workflow_dispatch 
+jobs:
+    To-Build-our-application:
+        runs-on: ubuntu-latest
+        steps:
+            - name: To build out application 
+              run: 
+                echo "application build is successfull"
+    To-Test-Our-application:
+        runs-on: ubuntu-latest
+        needs: To-Build-our-application
+        steps:
+            - name: To test out application 
+              run: 
+                echo "application has been tested successfully"
+    To-Deploy-our-application:
+        needs: To-Test-Our-application
+        runs-on: ubuntu-latest
+        steps:
+            - name: TO Deploy our application 
+              uses: ./.github/workflows/workflowcall.yaml
+                          
+
+           
