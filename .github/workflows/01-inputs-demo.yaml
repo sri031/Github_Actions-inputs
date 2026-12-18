@@ -1,0 +1,62 @@
+name: 01-inputs-demo
+on: 
+    workflow_dispatch:
+        inputs:
+            Deploying_environment:
+                description: to select environment 
+                type: choice 
+                default: dev
+                options:
+                    - dev
+                    - qa
+                    - prod
+        
+            Run_smoke_test:
+                description: to define smoke test
+                type: boolean
+                default: true
+env:
+    Application_name: srikumar
+    docker_username: sri031
+
+jobs: 
+    Tobuildandrunourapplication:
+        runs-on: ubuntu-latest
+        steps:
+            - name: To Generate dynamic Tag
+              run:
+                echo "Image_tag=${{env.docker_username}}/${{env.Application_name}}:${{github.run_number}}" >> $GITHUB_ENV
+            - name: To checkout code
+              uses: actions/checkout@v6  
+            - name: To display input values 
+              run: |
+                echo "${{inputs.Deploying_environment}}"
+                echo "${{inputs.Run_smoke_test}}"
+            - name: To test the code
+              if: ${{inputs.Deploying_environment}}
+              run: |
+                echo "The code is tested successfully"
+                echo "Procedding to next step"
+            - name: To build Docker image 
+              uses: docker/build-push-action@v7
+              with:
+                context: . 
+                push: false 
+                tags: ${{env.docker_username}}/${{env.Application_name}}:${{env.GITHUB_ENV}}
+            - name: docker login 
+              uses: docker/login-actions@v4
+              with:
+                username: ${{env.docker_username}}
+                password: ${{secrets.GITHUB_TOKEN}} 
+            - name: To run docker image
+              run:
+                docker run -d -p 5000:5000 --name srikumar ${{env.docker_username}}/${{env.Application_name}}:${{env.GITHUB_ENV}}
+            - name: push image to docker hub 
+              run:
+                docker push ${{env.docker_username}}/${{env.Application_name}}:${{env.GITHUB_ENV}}
+            - name: some test
+              if: ${{inputs.Run_smoke_test}} 
+              run:
+                curl http://localhost:5000
+                         
+
