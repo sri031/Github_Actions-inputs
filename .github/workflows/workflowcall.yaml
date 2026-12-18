@@ -22,6 +22,6 @@ jobs:
                 echo "Display number of replicas ${{inputs.replicas}}"  
             - name: Deploying application
               run:
-                echo "Deploying the application to productions"                      
+                echo "Deploying the application to productions with count of ${{inputs.replicas}}"                      
          
 

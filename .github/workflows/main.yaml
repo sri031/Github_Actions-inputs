@@ -22,6 +22,10 @@ jobs:
         steps:
             - name: TO Deploy our application 
               uses: ./.github/workflows/workflowcall.yaml
-                          
+              with:
+                application_name: Demo-application 
+                Run-security-scan: true
+                count: 5
+
 
            
