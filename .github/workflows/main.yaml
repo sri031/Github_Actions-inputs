@@ -18,11 +18,8 @@ jobs:
                 echo "application has been tested successfully"
     To-Deploy-our-application:
         needs: To-Test-Our-application
-        runs-on: ubuntu-latest
-        steps:
-            - name: TO Deploy our application 
-              uses: ./.github/workflows/workflowcall.yaml
-              with:
+        uses: ./.github/workflows/workflowcall.yaml
+        with:
                 application_name: Demo-application 
                 Run-security-scan: true
                 count: 5
