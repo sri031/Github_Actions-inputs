@@ -54,7 +54,7 @@ jobs:
                 docker run -d -p 5000:5000 --name srikumar $Image_tag
             - name: push image to docker hub 
               run:
-                docker push ${{env.docker_username}}/${{env.Application_name}}:${{env.GITHUB_ENV}}
+                docker push $Image_tag
             - name: some test
               if: ${{inputs.Run_smoke_test}} 
               run:
