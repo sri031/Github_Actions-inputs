@@ -42,7 +42,7 @@ jobs:
               with:
                 context: . 
                 push: false 
-                tags: ${{env.docker_username}}/${{env.Application_name}}:${{env.Image_tag}}
+                tags: ${{env.Image_tag}}
             - name: docker login 
               uses: docker/login-action@v4
               with:
