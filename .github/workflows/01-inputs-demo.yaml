@@ -47,7 +47,7 @@ jobs:
               uses: docker/login-actions@v4
               with:
                 username: ${{env.docker_username}}
-                password: ${{secrets.GITHUB_TOKEN}} 
+                password: ${{secrets.PASSWORD}} 
             - name: To run docker image
               run:
                 docker run -d -p 5000:5000 --name srikumar ${{env.docker_username}}/${{env.Application_name}}:${{env.GITHUB_ENV}}
@@ -58,5 +58,5 @@ jobs:
               if: ${{inputs.Run_smoke_test}} 
               run:
                 curl http://localhost:5000
-                         
+
 
