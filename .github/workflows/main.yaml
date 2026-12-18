@@ -22,7 +22,7 @@ jobs:
         with:
                 application_name: Demo-application 
                 Run-security-scan: true
-                count: 5
+                replicas: 5
 
 
            
