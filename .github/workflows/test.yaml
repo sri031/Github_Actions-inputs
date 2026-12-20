@@ -1,6 +1,7 @@
 name: Environment Variables Practice
 on: 
-    workflow_dispatch:
+    - workflow_dispatch
+    - push
 
 jobs:
 
@@ -12,7 +13,16 @@ jobs:
               id: Example
               run: |
                 echo "deployment_URL=http://localhost:5000" >> $GITHUB_OUTPUT
-            - name: TO Deploy the application 
-              run: echo "This is the deployment URL ${{steps.Example.outputs.deployment_URL}}"    
+        outputs:
+             deployment_URL: ${{steps.Example.outputs.deployment_URL}}  
+
+    To-deploy-application:
+        needs: To-display-event-details
+        runs-on: ubuntu-latest
+        steps:
+            - name: TO deploy 
+              run: 
+                echo "This is the deployment URL ${{needs.To-display-event-details.outputs.deployment_URL}}"          
+
 
 
