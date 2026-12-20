@@ -1,6 +1,5 @@
 name: To deploy our application using reusable workflow call 
 on: 
-    - push 
     - workflow_dispatch 
 jobs:
     To-Build-our-application:

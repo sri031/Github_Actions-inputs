@@ -1,0 +1,18 @@
+name: Environment Variables Practice
+on: 
+    workflow_dispatch:
+
+jobs:
+
+    To-display-event-details:
+        runs-on: ubuntu-latest
+        
+        steps:
+            - name: To Print the workflow details "
+              id: Example
+              run: |
+                echo "deployment_URL=http://localhost:5000" >> $GITHUB_OUTPUTS
+            - name: TO Deploy the application 
+              run: echo "This is the deployment URL ${{steps.Example.outputs.deployment_URL}}"    
+
+
