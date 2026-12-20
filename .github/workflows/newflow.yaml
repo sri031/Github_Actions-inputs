@@ -1,0 +1,19 @@
+name: To Practice outputs using workflow call\
+on:
+    workflow_call:
+        outputs: 
+            deployment_URL:
+                value: ${{jobs.To-display-event-details.outputs.deployment_URL}}
+
+jobs:
+    To-display-event-details:
+        runs-on: ubuntu-latest
+        
+        steps:
+            - name: To Print the workflow details "
+              id: Example
+              run: |
+                echo "deployment_URL=http://localhost:5000" >> $GITHUB_OUTPUT
+        outputs:
+             deployment_URL: ${{steps.Example.outputs.deployment_URL}}  
+
